@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "SCD Type 2 customer dimension built from the dbt customer snapshot."
+    columns:
+      - name: customer_key
+        description: "Surrogate key for a specific customer version."
+        tests: [not_null, unique]
+      - name: customer_id
+        description: "Natural customer identifier."
+        tests: [not_null]
+      - name: customer_status
+        tests:
+          - accepted_values:
+              values: ['ACTIVE', 'INACTIVE']
+      - name: is_current
+        tests: [not_null]
+
+  - name: dim_products
+    description: "Current product dimension for analytics reporting."
+    columns:
+      - name: product_key
+        tests: [not_null, unique]
+      - name: product_id
+        tests: [not_null, unique]
+      - name: unit_price
+        tests: [not_null]
+
+  - name: fct_orders
+    description: "Incremental order fact table at one row per order."
+    columns:
+      - name: order_id
+        description: "Natural order identifier and incremental merge key."
+        tests: [not_null, unique]
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_key
+      - name: product_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_key
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['NEW', 'PROCESSING', 'SHIPPED', 'COMPLETED', 'CANCELLED']
+      - name: order_amount
+        tests: [not_null]
+
+exposures:
+  - name: sales_analytics_dashboard
+    label: "Sales Analytics Dashboard"
+    type: dashboard
+    maturity: medium
+    url: "https://example.com/uci237-sales-dashboard"
+    description: "Example reporting exposure used to demonstrate downstream lineage."
+    depends_on:
+      - ref('fct_orders')
+      - ref('dim_customers')
+      - ref('dim_products')
+    owner:
+      name: Pavan Uppala
+      email: pavan.uppala@example.com
