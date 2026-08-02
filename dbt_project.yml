@@ -1,0 +1,37 @@
+name: "uci_237_elt_pipeline"
+version: "1.0.0"
+config-version: 2
+
+profile: "uci_237_elt_pipeline"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+models:
+  uci_237_elt_pipeline:
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ["staging"]
+    marts:
+      +schema: analytics
+      dimensions:
+        +materialized: table
+        +tags: ["dimension"]
+      facts:
+        +materialized: incremental
+        +tags: ["fact", "incremental"]
+
+snapshots:
+  uci_237_elt_pipeline:
+    +tags: ["snapshot", "scd2"]

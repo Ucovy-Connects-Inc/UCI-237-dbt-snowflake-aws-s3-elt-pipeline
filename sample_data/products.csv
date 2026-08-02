@@ -1,0 +1,6 @@
+product_id,product_name,category,unit_price,active_flag,created_at,updated_at
+2001,Wireless Keyboard,Electronics,49.99,Y,2026-05-01 08:00:00,2026-06-01 08:30:00
+2002,Ergonomic Mouse,Electronics,34.50,Y,2026-05-01 08:05:00,2026-06-01 08:35:00
+2003,Standing Desk,Furniture,399.00,Y,2026-05-01 08:10:00,2026-06-01 08:40:00
+2004,Office Chair,Furniture,249.75,Y,2026-05-01 08:15:00,2026-06-01 08:45:00
+2005,USB-C Dock,Electronics,129.99,N,2026-05-01 08:20:00,2026-06-01 08:50:00

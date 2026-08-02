@@ -1,0 +1,11 @@
+# Copy this file to scripts/set_dbt_env.ps1, fill the values, and DO NOT commit it.
+$env:SNOWFLAKE_ACCOUNT = "<organization-account_or_account_identifier>"
+$env:SNOWFLAKE_USER = "<dbt_user>"
+$env:SNOWFLAKE_PASSWORD = "<password>"
+$env:SNOWFLAKE_ROLE = "UCI237_DBT_ROLE"
+$env:SNOWFLAKE_DATABASE = "UCI237_DB"
+$env:SNOWFLAKE_WAREHOUSE = "UCI237_WH"
+$env:SNOWFLAKE_DBT_SCHEMA = "DBT_PAVAN"
+$env:SNOWFLAKE_SNAPSHOT_SCHEMA = "SNAPSHOTS"
+
+Write-Host "dbt Snowflake environment variables loaded for this terminal."

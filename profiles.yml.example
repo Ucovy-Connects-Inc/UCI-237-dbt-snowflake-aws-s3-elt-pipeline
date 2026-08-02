@@ -1,0 +1,15 @@
+uci_237_elt_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'UCI237_DBT_ROLE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'UCI237_DB') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'UCI237_WH') }}"
+      schema: "{{ env_var('SNOWFLAKE_DBT_SCHEMA', 'DBT_PAVAN') }}"
+      threads: 4
+      client_session_keep_alive: false
+      query_tag: "UCI-237_DBT"

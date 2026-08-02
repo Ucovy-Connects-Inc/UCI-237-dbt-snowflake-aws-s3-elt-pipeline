@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw sales data loaded from AWS S3 into Snowflake by COPY INTO."
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'UCI237_DB') }}"
+    schema: RAW
+    loader: AWS S3 / Snowflake COPY INTO
+    loaded_at_field: loaded_at
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 72, period: hour}
+    tables:
+      - name: raw_customers
+        description: "Raw customer CSV records from S3."
+        columns:
+          - name: customer_id
+            tests: [not_null, unique]
+          - name: loaded_at
+            tests: [not_null]
+      - name: raw_products
+        description: "Raw product CSV records from S3."
+        columns:
+          - name: product_id
+            tests: [not_null, unique]
+          - name: loaded_at
+            tests: [not_null]
+      - name: raw_orders
+        description: "Raw order CSV records from S3."
+        columns:
+          - name: order_id
+            tests: [not_null, unique]
+          - name: customer_id
+            tests: [not_null]
+          - name: product_id
+            tests: [not_null]
+          - name: loaded_at
+            tests: [not_null]
